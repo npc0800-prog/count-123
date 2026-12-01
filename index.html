@@ -315,7 +315,7 @@ function right(msg, x, y) {
   if (busy) return;
   busy = true;
   store.stars++;
-  if (window.Buddy) Buddy.add(1);
+  if (window.Buddy) { Buddy.add(1); Buddy.missionStep(1); }
   $("starN").textContent = window.Buddy ? Buddy.stars : store.stars;
   const s = $("stars"); s.classList.remove("bump"); void s.offsetWidth; s.classList.add("bump");
   sGood();
@@ -518,6 +518,11 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 if ("speechSynthesis" in window) speechSynthesis.getVoices();
 renderVoice();
 renderHome();
+/* ===== 從小雞城市來的任務 ===== */
+if (window.Buddy && Buddy.mission) {
+  const a = new URLSearchParams(location.search).get("act");
+  Buddy.missionIntro(`答對 ${Buddy.mission.goal} 題`, () => startAct(ACTS.some(x => x.id === a) ? a : "count"));
+}
 </script>
 </body>
 </html>
